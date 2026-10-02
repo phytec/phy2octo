@@ -3,19 +3,18 @@
 	<phytec pdn="PD25.1.y" release_uid="BSP-Yocto-Ampliphy-i.MX6-PD25.1.y" soc="iMX6" supported_builds="
 		phyboard-mira-imx6-3/phytec-headless-image/ampliphy,
 		phyboard-mira-imx6-3/phytec-qt6demo-image/ampliphy,
-		phyboard-mira-imx6-3/phytec-headless-bundle/ampliphy-rauc,
-		phyboard-mira-imx6-3/phytec-securiphy-image/securiphy,
+		phyboard-mira-imx6-3/phytec-headless-image phytec-headless-bundle/ampliphy-rauc,
+		phyboard-mira-imx6-3/phytec-securiphy-image phytec-securiphy-bundle/securiphy,
 		phyboard-mira-imx6-3/-c populate_sdk phytec-qt6demo-image/ampliphy,
 		phyboard-mira-imx6-3/barebox-hosttools-native/ampliphy,
 		phyboard-mira-imx6-5/phytec-headless-image/ampliphy,
 		phyboard-mira-imx6-5/phytec-qt6demo-image/ampliphy,
-		phyboard-mira-imx6-5/phytec-headless-bundle/ampliphy-rauc,
-		phyboard-mira-imx6-5/phytec-securiphy-image/securiphy,
-		phyboard-mira-imx6-5/phytec-securiphy-bundle/securiphy,
+		phyboard-mira-imx6-5/phytec-headless-image phytec-headless-bundle/ampliphy-rauc,
+		phyboard-mira-imx6-5/phytec-securiphy-image phytec-securiphy-bundle/securiphy,
 		phyboard-mira-imx6-5/phytec-provisioning-image/securiphy-provisioning,
 		phyboard-mira-imx6-14/phytec-headless-image/ampliphy,
 		phyboard-mira-imx6-14/phytec-qt6demo-image/ampliphy,
-		phyboard-mira-imx6-14/phytec-headless-bundle/ampliphy-rauc"
+		phyboard-mira-imx6-14/phytec-headless-image phytec-headless-bundle/ampliphy-rauc"
 		release_type="nightly" bspextension="Ampliphy" build_container="phybuilder/yocto-ubuntu-22.04"/>
 
 	<remote name="git.phytec" fetch="git://git.phytec.de"/>
