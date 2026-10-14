@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <manifest>
 	<phytec pdn="PD25.1.y" release_uid="BSP-Yocto-NXP-i.MX8MM-PD25.1.y" soc="iMX8MM" supported_builds="
-		phyboard-polis-imx8mm-5/phytec-headless-image/ampliphy-vendor,
+		phyboard-polis-imx8mm-5/phytec-headless-image phytec-mfg-image/ampliphy-vendor,
 		phyboard-polis-imx8mm-5/phytec-headless-image/ampliphy-vendor-rauc,
 		phyboard-polis-imx8mm-5/phytec-headless-bundle/ampliphy-vendor-rauc,
 		phyboard-polis-imx8mm-5/phytec-provisioning-image/securiphy-vendor-provisioning,
@@ -11,7 +11,7 @@
 		phyboard-polis-imx8mm-5/phytec-securiphy-image/securiphy-vendor,
 		phyboard-polis-imx8mm-5/phytec-securiphy-bundle/securiphy-vendor,
 		phyboard-polis-imx8mm-5/-c populate_sdk phytec-qt6demo-image/ampliphy-vendor,
-		phygate-tauri-l-imx8mm-2/phytec-headless-image/ampliphy-vendor,
+		phygate-tauri-l-imx8mm-2/phytec-headless-image phytec-mfg-image/ampliphy-vendor,
 		phygate-tauri-l-imx8mm-2/phytec-provisioning-image/securiphy-vendor-provisioning,
 		phygate-tauri-l-imx8mm-2/phytec-securiphy-image/securiphy-vendor,
 		phygate-tauri-l-imx8mm-2/phytec-securiphy-bundle/securiphy-vendor"
