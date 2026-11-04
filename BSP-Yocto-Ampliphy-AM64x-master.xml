@@ -12,6 +12,7 @@
 	<remote name="github.rauc" fetch="https://github.com/rauc"/>
 	<remote name="github.yocto" fetch="https://github.com/yoctoproject"/>
 	<remote name="github.betafive" fetch="https://github.com/betafive"/>
+	<remote name="github.phytec" fetch="https://github.com/phytec"/>
 
 	<default revision="master" remote="git.phytec" sync-j="8"/>
 
@@ -19,6 +20,7 @@
 		<copyfile dest="tools/init" src="scripts/init"/>
 	</project>
 	<project name="meta-ampliphy" path="sources/meta-ampliphy" revision="master"/>
+	<project name="meta-partup" path="sources/meta-partup" remote="github.phytec"/>
 
 	<project name="openembedded-core" path="sources/oe-core" remote="github.oe">
 		<ignorebaselayer />
