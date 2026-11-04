@@ -24,6 +24,7 @@
 	<remote name="github.yp" fetch="https://github.com/yoctoproject/"/>
 	<remote name="github.oe" fetch="https://github.com/openembedded/"/>
 	<remote name="github.rauc" fetch="https://github.com/rauc/"/>
+	<remote name="github.phytec" fetch="https://github.com/phytec/"/>
 	<remote name="QT6" fetch="https://code.qt.io/yocto" />
 
 	<default revision="wrynose" remote="git.phytec" sync-j="8"/>
@@ -59,6 +60,7 @@
 		<sublayer path="meta-arm-toolchain"/>
 	</project>
 	<project name="meta-virtualization" path="sources/meta-virtualization" remote="yocto"/>
+	<project name="meta-partup" path="sources/meta-partup" remote="github.phytec"/>
 	<project name="meta-qt6-phytec" path="sources/meta-qt6-phytec" revision="wrynose"/>
 	<project name="meta-ampliphy" path="sources/meta-ampliphy" revision="wrynose"/>
 	<project name="meta-phytec" path="sources/meta-phytec" revision="wrynose">
