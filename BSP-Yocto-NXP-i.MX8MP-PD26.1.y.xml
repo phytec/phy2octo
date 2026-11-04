@@ -32,6 +32,7 @@
   <remote name="github.OSSystems"      fetch="https://github.com/OSSystems" />
   <remote name="github.oe"      fetch="https://github.com/openembedded"/>
   <remote name="github.rauc"    fetch="https://github.com/rauc"/>
+  <remote name="github.phytec"  fetch="https://github.com/phytec"/>
   <remote name="github.timesys" fetch="https://github.com/TimesysGit"/>
   <remote name="QT6"            fetch="https://code.qt.io/yocto"/>
   <remote name="github.fsl-community"  fetch="https://github.com/Freescale"/>
@@ -107,4 +108,5 @@
     <copyfile dest="tools/init" src="scripts/init"/>
   </project>
   <project name="meta-qt6-phytec" path="sources/meta-qt6-phytec"/>
+  <project name="meta-partup" path="sources/meta-partup" remote="github.phytec"/>
 </manifest>
