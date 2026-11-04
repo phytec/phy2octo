@@ -14,6 +14,7 @@
 	<remote name="github.yocto" fetch="https://github.com/yoctoproject"/>
 	<remote name="github.oe" fetch="https://github.com/openembedded"/>
 	<remote name="github.rauc" fetch="https://github.com/rauc"/>
+	<remote name="github.phytec" fetch="https://github.com/phytec"/>
 	<remote name="QT6" fetch="https://code.qt.io/yocto" />
 	<remote name="github.fsl-community" fetch="https://github.com/Freescale"/>
 
@@ -47,4 +48,5 @@
 	<project name="meta-phytec" path="sources/meta-phytec">
 		<copyfile dest="tools/init" src="scripts/init"/>
 	</project>
+	<project name="meta-partup" path="sources/meta-partup" remote="github.phytec"/>
 </manifest>
