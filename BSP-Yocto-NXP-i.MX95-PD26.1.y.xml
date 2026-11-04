@@ -86,6 +86,7 @@
 
 	<project name="meta-rauc" path="sources/meta-rauc" remote="github.rauc"/>
 
+	<project name="meta-partup" path="sources/meta-partup" remote="github.phytec"/>
 	<project name="meta-spsdk" path="sources/meta-spsdk" remote="github.phytec"/>
 	<project name="meta-ampliphy" path="sources/meta-ampliphy"/>
 	<project name="meta-phytec" path="sources/meta-phytec">
