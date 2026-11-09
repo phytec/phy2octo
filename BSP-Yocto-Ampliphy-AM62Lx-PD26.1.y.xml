@@ -64,4 +64,8 @@
 		<sublayer path="meta-ti-extras"/>
 	</project>
 	<project name="meta-virtualization" path="sources/meta-virtualization" remote="yocto"/>
+	<project name="meta-security" path="sources/meta-security" remote="yocto">
+		<ignorebaselayer/>
+		<sublayer path="meta-tpm"/>
+	</project>
 </manifest>
