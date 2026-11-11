@@ -30,7 +30,7 @@
 	<project name="meta-st-stm32mp" path="layers/meta-st/meta-st-stm32mp" remote="github.OpenSTLinux" revision="99e728c23eb1478e4af1e27f17a8fe93cfd80295"/>
 	<project name="meta-st-stm32mp-addons" path="layers/meta-st/meta-st-stm32mp-addons" remote="github.OpenSTLinux" revision="ad667afe266eb1ca706bf92ea6d99cc9ec74d662"/>
 	<project name="meta-st-scripts" path="layers/meta-st/scripts" remote="github.OpenSTLinux" revision="8826802b453ef2ead61b07c7bc5ab525a405df04"/>
-	<project name="meta-rauc" path="layers/meta-rauc" remote="github.rauc revision=d63878f20eba7a85ecf53566e7a3377e78bb46ac"/>
+	<project name="meta-rauc" path="layers/meta-rauc" remote="github.rauc" revision="d63878f20eba7a85ecf53566e7a3377e78bb46ac"/>
 	<project name="openembedded-core" path="layers/openembedded-core" remote="github.oe" revision="52380df998b3a8fe6a091f8547434a3231320a8e"/>
 	<project name="meta-phytec" path="layers/meta-phytec" revision="ade9afaaac9ac4e44e9591fce8c1db0924da515e"/>
 	<project name="meta-st-openstlinux-phytec" path="layers/meta-st-openstlinux-phytec" revision="b51eb429ccea08bfe8b3349a496839e3b58b3e59">
