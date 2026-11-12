@@ -10,6 +10,7 @@
 		release_type="nightly" bspextension="NXP" build_container="phybuilder/yocto-ubuntu-22.04" />
 
 	<remote name="github.yocto" fetch="https://github.com/yoctoproject" />
+	<remote name="git.yocto" fetch="https://git.yoctoproject.org" />
 	<remote name="github.lmp-mirrors" fetch="https://github.com/lmp-mirrors" />
 	<remote name="github.community" fetch="https://github.com/Freescale" />
 	<remote name="github.oe" fetch="https://github.com/openembedded" />
@@ -25,12 +26,12 @@
 
 	<default revision="scarthgap" remote="git.phytec" sync-j="2" />
 
-	<project name="poky" path="sources/poky" remote="github.yocto" revision="dc4827b3660bc1a03a2bc3b0672615b50e9137ff" upstream="scarthgap">
+	<project name="poky" path="sources/poky" remote="github.yocto" revision="scarthgap" upstream="scarthgap">
 		<ignorebaselayer />
 		<sublayer path="meta" />
 		<sublayer path="meta-poky" />
 	</project>
-	<project name="meta-openembedded" path="sources/meta-openembedded" remote="github.oe" revision="6c9f1f8d4538119803bf793747b65e4d23c33544" upstream="scarthgap">
+	<project name="meta-openembedded" path="sources/meta-openembedded" remote="github.oe" revision="scarthgap" upstream="scarthgap">
 		<ignorebaselayer />
 		<sublayer path="meta-oe" />
 		<sublayer path="meta-networking" />
@@ -40,25 +41,26 @@
 		<sublayer path="meta-perl" />
 		<sublayer path="meta-gnome" />
 	</project>
-	<project name="meta-browser" path="sources/meta-browser" remote="github.OSSystems" revision="dc31889c0899971def535dc1c040edf18bc16691">
+	<project name="meta-lts-mixins" path="sources/rust-mixin" remote="git.yocto" revision="scarthgap/rust" upstream="scarthgap/rust" />
+	<project name="meta-browser" path="sources/meta-browser" remote="github.OSSystems" revision="scarthgap">
 		<ignorebaselayer />
 		<sublayer path="meta-chromium" />
 	</project>
-	<project name="meta-clang" path="sources/meta-clang" remote="github.clang" revision="2b7433611d80f6d0ee1b04156fa91fc73d3c2665" upstream="scarthgap" />
-	<project name="meta-freescale" path="sources/meta-freescale" remote="github.community" revision="0627128b341cfb2bef7a0832ce8cac0ce1127f13" upstream="scarthgap" />
-	<project name="meta-freescale-3rdparty" path="sources/meta-freescale-3rdparty" remote="github.community" revision="6c063450d464eb2f380443c7d9af1b94ce9b9d75" upstream="scarthgap" />
-	<project name="meta-freescale-distro" path="sources/meta-freescale-distro" remote="github.community" revision="b9d6a5d9931922558046d230c1f5f4ef6ee72345" upstream="scarthgap" />
-	<project name="meta-arm" path="sources/meta-arm" remote="github.lmp-mirrors" revision="950a4afce46a359def2958bd9ae33fc08ff9bb0d" upstream="scarthgap">
+	<project name="meta-clang" path="sources/meta-clang" remote="github.clang" revision="scarthgap" upstream="scarthgap" />
+	<project name="meta-freescale" path="sources/meta-freescale" remote="github.community" revision="scarthgap" upstream="scarthgap" />
+	<project name="meta-freescale-3rdparty" path="sources/meta-freescale-3rdparty" remote="github.community" revision="scarthgap" upstream="scarthgap" />
+	<project name="meta-freescale-distro" path="sources/meta-freescale-distro" remote="github.community" revision="scarthgap" upstream="scarthgap" />
+	<project name="meta-arm" path="sources/meta-arm" remote="github.lmp-mirrors" revision="scarthgap" upstream="scarthgap">
 		<ignorebaselayer />
 		<sublayer path="meta-arm" />
 		<sublayer path="meta-arm-toolchain" />
 	</project>
-	<project name="meta-qt6" path="sources/meta-qt6" remote="QT6" revision="586a6cb5aec755803a3be3cec359baafe89d6432" upstream="6.8" />
-	<project name="meta-security" path="sources/meta-security" remote="github.lmp-mirrors" revision="459d837338ca230254baa2994f870bf6eb9d0139" upstream="scarthgap">
+	<project name="meta-qt6" path="sources/meta-qt6" remote="QT6" revision="6.8.3" upstream="6.8.3" />
+	<project name="meta-security" path="sources/meta-security" remote="github.lmp-mirrors" revision="scarthgap" upstream="scarthgap">
 		<sublayer path="meta-tpm" />
 	</project>
-	<project name="meta-virtualization" path="sources/meta-virtualization" remote="github.lmp-mirrors" revision="6f3c1d8f90947408a6587be222fec575a1ca5195" upstream="scarthgap" />
-	<project name="meta-imx" path="sources/meta-imx" remote="github.nxp-imx" revision="refs/tags/rel_imx_6.6.52_2.2.0" upstream="scarthgap-6.6.52-2.2.0">
+	<project name="meta-virtualization" path="sources/meta-virtualization" remote="github.lmp-mirrors" revision="scarthgap" upstream="scarthgap" />
+	<project name="meta-imx" path="sources/meta-imx" remote="github.nxp-imx" revision="refs/tags/rel_imx_6.6.52_2.2.2" upstream="scarthgap-6.6.52-2.2.2">
 		<linkfile src="tools/imx-setup-release.sh" dest="imx-setup-release.sh" />
 		<linkfile src="README" dest="README-IMXBSP" />
 		<ignorebaselayer />
@@ -73,5 +75,5 @@
 	</project>
 	<project name="meta-ampliphy" path="sources/meta-ampliphy" revision="scarthgap" />
 	<project name="meta-qt6-phytec" path="sources/meta-qt6-phytec" revision="scarthgap" />
-	<project name="meta-partup" path="sources/meta-partup" remote="github.phytec"/>
+	<project name="meta-partup" path="sources/meta-partup" remote="github.phytec" />
 </manifest>
