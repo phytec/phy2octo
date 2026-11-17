@@ -81,10 +81,13 @@ New features provided by PHYTEC BSP adaptation:
 -----------------------------------------------
   * FIT Image is now used by default (Kernel, Device Tree and Device Tree Overlays now stored and loaded in a fitImage Container)
     Syntax to apply overlays in /boot/overlays.txt is now adapted to the U-boot bootm overlay FIT syntax.
-  * Boot from v is supported
+  * Boot from QSPI NOR is supported
   * PHYTEC Hardware introspection feature extended:
     Multiple phyFLEX-STM32MP23x or phyFLEX-STM32MP25x SoM configuration (RAM size, STM32MP2 Processor version, PCie/USB3 SS, ...)
-    is now full  supported within one yocto image. The SoM configuration is writen by PHYTEC in the SoM EEPROM.
+    is now full supported within one yocto image. The SoM configuration is writen by PHYTEC in the SoM EEPROM.
+
+        WARNING: a patch might have to be applied in TF-A code: refer to "Known Issues/Limitations" section.
+
   * Support of phyFLEX-Tauri-M-STM32MP25
   * Support of phyFLEX-STM32MP23x M33-TD boot flavor
 
@@ -138,6 +141,12 @@ Features already supported by previous BSP and NEW features:
 
 Known Issues/Limitations:
 -------------------------
+
+- Following patch must be applied in TF-A code:
+  https://git.phytec.de/tf-a-stm32mp/commit/?h=v2.10-phy&id=e3c42ce527b3f036f2f2ba92deba7fc305b01ee7
+  It fixes an issue in the Hardware Introspection code that could lead to random behaviour.
+  The standard 2GBx32 DDR SOM version is NOT concerned by this issue.
+
 - With "st-image-weston", following errors appears at the end of the boot on Libra board when PEB-AV-10 is used:
 
     [xxx] st,stm32-sai-sub 402a0024.audio-controller: ASoC: error at snd_soc_dai_hw_params on 402a0024.audio-controller: -22
