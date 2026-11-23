@@ -6,7 +6,7 @@
 		phyboard-mira-imx6-3/phytec-headless-bundle/ampliphy-rauc,
 		phyboard-mira-imx6-3/phytec-securiphy-image/securiphy,
 		phyboard-mira-imx6-3/-c populate_sdk phytec-qt6demo-image/ampliphy,
-		phyboard-mira-imx6-3/barebox-hosttools-native/ampliphy,
+		phyboard-mira-imx6-3/barebox-hosttools/ampliphy,
 		phyboard-mira-imx6-5/phytec-headless-image/ampliphy,
 		phyboard-mira-imx6-5/phytec-qt6demo-image/ampliphy,
 		phyboard-mira-imx6-5/phytec-headless-bundle/ampliphy-rauc,
