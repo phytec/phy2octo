@@ -16,6 +16,7 @@
 	<remote name="github.clang" fetch="https://github.com/kraj" />
 	<remote name="github.imx-support" fetch="https://github.com/nxp-imx-support" />
 	<remote name="github.rauc" fetch="https://github.com/rauc" />
+	<remote name="github.phytec" fetch="https://github.com/phytec" />
 	<remote name="git.phytec" fetch="git://git.phytec.de" />
 	<remote name="ssh.phytec" fetch="ssh://git@git.phytec.de" />
 
@@ -61,6 +62,7 @@
 	</project>
 	<project name="meta-nxp-demo-experience" remote="github.imx-support" path="sources/meta-nxp-demo-experience" revision="refs/tags/rel_imx_6.6.52_2.2.0" upstream="scarthgap-6.6.52-2.2.0" />
 	<project name="meta-rauc" path="sources/meta-rauc" remote="github.rauc" />
+	<project name="meta-partup" path="sources/meta-partup" remote="github.phytec" />
 	<project name="meta-phytec" path="sources/meta-phytec" revision="scarthgap">
 		<copyfile dest="tools/init" src="scripts/init" />
 	</project>
