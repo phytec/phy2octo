@@ -16,12 +16,14 @@
 	<remote name="github.oe" fetch="https://github.com/openembedded" />
 	<remote name="git.phytec" fetch="git://git.phytec.de" />
 	<remote name="ssh.phytec" fetch="ssh://git@git.phytec.de" />
+	<remote name="github.phytec" fetch="https://github.com/phytec" />
 	<remote name="github.rauc" fetch="https://github.com/rauc/" />
 	<remote name="QT6"            fetch="https://code.qt.io/yocto" />
 	<remote name="github.kraj" fetch="https://github.com/kraj/" />
 
 	<default revision="scarthgap" remote="git.phytec" sync-j="8" />
 
+	<project name="meta-partup" path="sources/meta-partup" remote="github.phytec" />
 	<project name="meta-phytec" path="sources/meta-phytec" revision="scarthgap">
 		<copyfile dest="tools/init" src="scripts/init" />
 	</project>
