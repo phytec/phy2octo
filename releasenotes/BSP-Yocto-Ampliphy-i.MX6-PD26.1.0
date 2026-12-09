@@ -1,0 +1,121 @@
+Release Notes Unified i.MX6 Linux BSP:
+======================================
+
+BSP-Yocto-Ampliphy-i.MX6-PD26.1.0       2026-12-07
+==================================================
+- Linux Kernel v6.18.58 (LTS kernel)
+  * Update from v6.6.137 to v6.18.58
+  * Tag: v6.18.58-phy1
+- barebox v2026.08.0
+  * Update from v2024.03.0 to v2026.08.0
+  * Tag: v2026.08.0-phy2
+- Yocto 6.0.5 (wrynose)
+- Qt 6.11.3 from meta-qt6
+- RAUC 1.15.2 from meta-rauc
+
+Supported Machines:
+-------------------
+- phytec-headless-image on:
+  * phyboard-mira-imx6-3
+  * phyboard-mira-imx6-5
+  * phyboard-mira-imx6-14
+
+- phytec-qt6demo-image on:
+  * phyboard-mira-imx6-3
+  * phyboard-mira-imx6-5
+  * phyboard-mira-imx6-14
+
+- phytec-securiphy-image on:
+  * phyboard-mira-imx6-3
+  * phyboard-mira-imx6-5
+
+- phytec-provisioning-image on:
+  * phyboard-mira-imx6-5
+
+Note: For decoding Machine Names into hardware ordering please visit our download area and use the machine decoder there.
+https://www.phytec.de/bsp-download/?bsp=BSP-Yocto-Ampliphy-i.MX6-PD26.1.0
+
+Build Environment:
+------------------
+- Ubuntu 26.04 64Bit
+
+Changes since PD25.1.1:
+-----------------------
+- New Features:
+  * Update to Yocto 6.0 (wrynose). The poky repository has been replaced by
+    the separate bitbake, openembedded-core and meta-yocto repositories.
+  * Update Linux kernel from v6.6.137 to v6.18.58 and barebox from v2024.03.0
+    to v2026.08.0.
+  * Update Qt from 6.10.3 to 6.11.3.
+  * Devicetree overlays have been renamed to the upstream naming scheme, e.g.
+    imx6-phy-ksz9131.dtbo -> imx6-phytec-phycore-phy-ksz9131.dtbo and
+    imx6-vm010-bw-0.dtbo -> imx6-phytec-mira-vm010-bw.dtbo.
+  * The phyBOARD-Mira RGB status LED is no longer enabled by default. Select
+    imx6-phytec-mira-leds-pca9533.dtbo (boards with PCA9533 LED dimmer) or
+    imx6-phytec-mira-leds-gpio.dtbo (boards with GPIO-driven LEDs) to enable
+    it.
+  * The devicetree of phyboard-mira-imx6-3 has been renamed from
+    imx6q-phytec-mira-ff-rdk-nand.dtb to imx6q-phytec-mira-rdk-nand.dtb.
+  * Ethernet interfaces now use predictable network interface names, e.g.
+    end0 instead of eth0.
+  * Update firmware-imx from 5.4 to 8.32.
+  * The barebox-hosttools-native recipe has been renamed to barebox-hosttools.
+
+- Fixed issues:
+  * Fixed RAUC support. The kernel features required by RAUC are now enabled,
+    so installing a RAUC bundle no longer fails with "Failed mounting bundle:
+    Failed to open /dev/mapper/control: No such file or directory".
+  * Fixed an issue in barebox where the "dhcp" or "ifup" command had to be
+    repeated for the IP address to be assigned.
+
+- Defeatured:
+  * Removed all phyFLEX-i.MX6 and phyCARD-i.MX6 machines, the
+    phyBOARD-Nunki-i.MX6 machine and all phyBOARD-Mira-i.MX6 machines except
+    phyboard-mira-imx6-3, phyboard-mira-imx6-5 and phyboard-mira-imx6-14.
+    These machines have not been supported since PD25.1.0 and can no longer
+    be built.
+  * Devicetree overlays for phyCAM VM-012 and VM-050 have been removed.
+
+Known Issues:
+-------------
+- general:
+  * Playing H264 encoded videos with VPU decoding support via QT has limited
+    framerate for higher resolutions.
+  * In PD25.1.0 release, the default 720p VP9 encoded video from qtphy (qt6
+    demo) has been replaced by the 480p VP8 encoded video from phyRDKDemo (qt5
+    demo) due to low performance (VPU does not support VP9 encoded videos).
+  * The internal watchdog of the i.MX 6 cannot be used. We recommend to use
+    the PMIC watchdog as preconfigured.
+  * Building of RAUC casync bundles is disabled due to Issue
+    https://github.com/rauc/rauc/issues/679
+
+- kernel:
+  * In rare cases (< 0.1%) during kernel boot the NAND flash fails to be
+    detected with following error:
+    gpmi_reset_block(f0a2a000): module reset timeout.
+  * 1.2 GHz i.MX 6:
+    - Controlling ARM and SOC voltages for DVFS with PMIC is not supported
+      since the 1.2 GHz operating point is not allowed to be operated with
+      the internal i.MX 6 LDO's in bypass mode. So this machine always
+      operates with internal LDO's enabled which results in highly more heat
+      generation on the SOC.
+  * The LDB_DI0_SEL and LDB_DI1_SEL mux can only be set in the
+    devicetree and cannot be changed on runtime.
+  * The maximum pixel clock frequency for LVDS is 72 MHz.
+  * The reboot command can cause rarely occurring kernel warnings when a task
+    gets migrated to a CPU that is already offline.
+    A workaround can be achieved by disabling the non-booting CPUs before
+    rebooting. Related to:
+      https://patchwork.kernel.org/project/linux-sh/patch/20200115063410.131692-1-hsinyi@chromium.org/
+      [BSPYOCTOIMX6-1580]
+  * In rare cases, the GPU does not start properly. User space Applications that
+    use graphics fall back to software rendering.
+    Error indicating a failure in the startup of the GPU:
+      etnaviv-gpu 130000.gpu: GPU is not idle
+      etnaviv-gpu 130000.gpu: GPU failed to reset: FE idle, 3D not idle, 2D not idle
+      etnaviv-gpu 130000.gpu: GPU reset failed
+
+Notes:
+------
+- Only phyCAMs VM-010 and VM-016 have been tested. Other phyCAM cameras are
+  still supported but not tested with the BSP.
