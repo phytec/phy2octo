@@ -16,7 +16,8 @@
     phyboard-segin-imx93-2/phytec-headless-image phytec-mfg-image/ampliphy-vendor,
     phyboard-segin-imx93-2/phytec-provisioning-image/securiphy-vendor-provisioning,
     phyboard-segin-imx93-2/phytec-qt6demo-image/ampliphy-vendor,
-    phyboard-segin-imx93-2/phytec-securiphy-image phytec-securiphy-bundle/securiphy-vendor
+    phyboard-segin-imx93-2/phytec-securiphy-image phytec-securiphy-bundle/securiphy-vendor,
+    phygate-tauri-m-imx93-1/phytec-headless-image/ampliphy-vendor
   " release_type="nightly" bspextension="NXP" build_container="phybuilder/yocto-ubuntu-26.04" />
 
 	<remote name="github.yocto" fetch="https://github.com/yoctoproject" />
