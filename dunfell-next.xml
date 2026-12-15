@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+	<phytec pdn="dunfell-next" release_uid="BSP-Yocto-Yogurt-AM335x-dunfell-next" soc="AM335x" supported_builds="
+		phyboard-regor-am335x-1/phytec-headless-image/yogurt-vanilla-master-barebox-master,
+		phyboard-wega-am335x-1/phytec-headless-image/yogurt-vanilla-master-barebox-master,
+		phycore-r2-am335x-3/phytec-headless-image/yogurt-vanilla-master-barebox-master"
+		release_type="archived" bspextension="Yogurt" build_container="phybuilder/yocto-ubuntu-16.04"/>
+
+	<remote name="github.phytec" fetch="https://github.com/phytec"/>
+	<remote name="yocto" fetch="https://git.yoctoproject.org"/>
+	<remote name="github.oe" fetch="https://github.com/openembedded" />
+	<remote name="github.rauc" fetch="https://github.com/rauc/"/>
+	<remote name="github.qt5" fetch="https://github.com/meta-qt5/"/>
+
+	<default revision="dunfell" remote="github.phytec" sync-j="8"/>
+
+	<project name="poky" path="sources/poky" remote="yocto">
+		<ignorebaselayer/>
+		<sublayer path="meta"/>
+		<sublayer path="meta-poky"/>
+	</project>
+	<project name="meta-openembedded" path="sources/meta-openembedded" remote="github.oe">
+		<ignorebaselayer/>
+		<sublayer path="meta-oe"/>
+		<sublayer path="meta-networking"/>
+		<sublayer path="meta-python"/>
+		<sublayer path="meta-multimedia"/>
+		<sublayer path="meta-filesystems"/>
+		<sublayer path="meta-perl"/>
+	</project>
+	<project name="meta-rauc" path="sources/meta-rauc" remote="github.rauc"/>
+	<project name="meta-qt5" path="sources/meta-qt5" remote="github.qt5"/>
+	<project name="meta-yogurt-dev" path="sources/meta-yogurt" revision="dunfell-next"/>
+	<project name="meta-phytec-dev" path="sources/meta-phytec" revision="dunfell-next">
+		<copyfile dest="tools/init" src="scripts/init"/>
+	</project>
+	<project name="meta-fresh" path="sources/meta-fresh"/>
+</manifest>
