@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+	<phytec pdn="PD24.1.y-next" release_uid="BSP-Yocto-NXP-i.MX8MP-PD24.1.y-next" soc="iMX8MP" supported_builds="
+		phyboard-pollux-imx8mp-3/phytec-headless-image/ampliphy-vendor,
+		phyboard-pollux-imx8mp-3/phytec-headless-image phytec-headless-bundle/ampliphy-vendor-rauc,
+		phyboard-pollux-imx8mp-3/phytec-securiphy-image phytec-securiphy-bundle/securiphy-vendor,
+		phyboard-pollux-imx8mp-3/phytec-provisioning-image/securiphy-vendor-provisioning,
+		phyboard-pollux-imx8mp-3/phytec-qt6demo-image/ampliphy-vendor,
+		phyboard-pollux-imx8mp-3/phytec-vision-image/ampliphy-vendor,
+		phyboard-pollux-imx8mp-3/-c populate_sdk phytec-qt6demo-image/ampliphy-vendor,
+		imx8mp-libra-fpsc-1/phytec-headless-image/ampliphy-vendor,
+		imx8mp-libra-fpsc-1/phytec-qt6demo-image/ampliphy-vendor,
+		imx8mp-libra-fpsc-1/phytec-vision-image/ampliphy-vendor"
+		release_type="nightly-next" bspextension="NXP" build_container="phybuilder/yocto-ubuntu-22.04"/>
+
+	<remote name="yocto" fetch="https://git.yoctoproject.org" />
+	<remote name="github.yocto" fetch="https://github.com/yoctoproject"/>
+	<remote name="github.community" fetch="https://github.com/Freescale" />
+	<remote name="github.oe" fetch="https://github.com/openembedded"/>
+	<remote name="github.nxp-imx" fetch="https://github.com/nxp-imx" />
+	<remote name="github.OSSystems" fetch="https://github.com/OSSystems" />
+	<remote name="QT6" fetch="https://code.qt.io/yocto" />
+	<remote name="github.clang" fetch="https://github.com/kraj" />
+	<remote name="github.imx-support" fetch="https://github.com/nxp-imx-support" />
+	<remote name="github.rauc" fetch="https://github.com/rauc" />
+	<remote name="github.phytec" fetch="https://github.com/phytec"/>
+
+	<default revision="scarthgap" remote="github.phytec" sync-j="4" />
+
+	<project name="poky" path="sources/poky" remote="github.yocto" upstream="scarthgap">
+		<ignorebaselayer />
+		<sublayer path="meta" />
+		<sublayer path="meta-poky" />
+	</project>
+	<project name="meta-openembedded" path="sources/meta-openembedded" remote="github.oe" upstream="scarthgap">
+		<ignorebaselayer />
+		<sublayer path="meta-oe" />
+		<sublayer path="meta-networking" />
+		<sublayer path="meta-python" />
+		<sublayer path="meta-multimedia" />
+		<sublayer path="meta-filesystems" />
+		<sublayer path="meta-perl" />
+	</project>
+	<project name="meta-lts-mixins" path="sources/rust-mixin" remote="yocto" revision="scarthgap/rust"/>
+	<project name="meta-browser" path="sources/meta-browser" remote="github.OSSystems">
+		<ignorebaselayer />
+		<sublayer path="meta-chromium" />
+	</project>
+	<project name="meta-clang" path="sources/meta-clang" remote="github.clang" upstream="scarthgap" />
+	<project name="meta-freescale" path="sources/meta-freescale" remote="github.community" upstream="scarthgap" />
+	<project name="meta-freescale-3rdparty" path="sources/meta-freescale-3rdparty" remote="github.community" upstream="scarthgap" />
+	<project name="meta-freescale-distro" path="sources/meta-freescale-distro" remote="github.community" upstream="scarthgap" />
+	<project name="meta-arm" path="sources/meta-arm" remote="yocto" upstream="scarthgap">
+		<ignorebaselayer />
+		<sublayer path="meta-arm" />
+		<sublayer path="meta-arm-toolchain" />
+	</project>
+	<project name="meta-qt6" path="sources/meta-qt6" remote="QT6" revision="6.8.3"/>
+	<project name="meta-security" path="sources/meta-security" remote="yocto">
+		<sublayer path="meta-tpm" />
+	</project>
+	<project name="meta-virtualization" path="sources/meta-virtualization" remote="yocto" upstream="scarthgap" />
+	<project name="meta-imx" path="sources/meta-imx" remote="github.nxp-imx" revision="refs/tags/rel_imx_6.6.52_2.2.2">
+		<linkfile src="tools/imx-setup-release.sh" dest="imx-setup-release.sh" />
+		<linkfile src="README" dest="README-IMXBSP" />
+		<ignorebaselayer />
+		<sublayer path="meta-imx-bsp" />
+		<sublayer path="meta-imx-sdk" />
+		<sublayer path="meta-imx-ml" />
+	</project>
+	<project name="meta-nxp-demo-experience" remote="github.imx-support" path="sources/meta-nxp-demo-experience" revision="refs/tags/rel_imx_6.6.52_2.2.0" upstream="scarthgap-6.6.52-2.2.0" />
+	<project name="meta-rauc" path="sources/meta-rauc" remote="github.rauc" />
+	<project name="meta-phytec-dev" path="sources/meta-phytec" revision="scarthgap-next">
+		<copyfile dest="tools/init" src="scripts/init" />
+	</project>
+	<project name="meta-ampliphy-dev" path="sources/meta-ampliphy" revision="scarthgap-next" />
+	<project name="meta-qt6-phytec-dev" path="sources/meta-qt6-phytec" revision="scarthgap-next" />
+	<project name="meta-partup" path="sources/meta-partup"/>
+</manifest>
