@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<manifest>
+	<phytec pdn="PD26.2.y" release_uid="BSP-Yocto-NXP-i.MX93-PD26.2.y" soc="iMX93" supported_builds="
+    imx93-phyflex-libra-rdk-1/phytec-headless-image phytec-headless-bundle/ampliphy-vendor-rauc,
+    imx93-phyflex-libra-rdk-1/phytec-headless-image phytec-mfg-image/ampliphy-vendor,
+    imx93-phyflex-libra-rdk-1/phytec-provisioning-image/securiphy-vendor-provisioning,
+    imx93-phyflex-libra-rdk-1/phytec-qt6demo-image/ampliphy-vendor,
+    imx93-phyflex-libra-rdk-1/phytec-securiphy-image phytec-securiphy-bundle/securiphy-vendor,
+    phyboard-nash-imx93-1/-c populate_sdk phytec-qt6demo-image/ampliphy-vendor,
+    phyboard-nash-imx93-1/phytec-headless-image phytec-headless-bundle/ampliphy-vendor-rauc,
+    phyboard-nash-imx93-1/phytec-headless-image/ampliphy-vendor,
+    phyboard-nash-imx93-1/phytec-provisioning-image/securiphy-vendor-provisioning,
+    phyboard-nash-imx93-1/phytec-qt6demo-image/ampliphy-vendor,
+    phyboard-nash-imx93-1/phytec-securiphy-image phytec-securiphy-bundle/securiphy-vendor,
+    phyboard-segin-imx93-2/phytec-headless-image phytec-headless-bundle/ampliphy-vendor-rauc,
+    phyboard-segin-imx93-2/phytec-headless-image phytec-mfg-image/ampliphy-vendor,
+    phyboard-segin-imx93-2/phytec-provisioning-image/securiphy-vendor-provisioning,
+    phyboard-segin-imx93-2/phytec-qt6demo-image/ampliphy-vendor,
+    phyboard-segin-imx93-2/phytec-securiphy-image phytec-securiphy-bundle/securiphy-vendor,
+    phygate-tauri-m-imx93-1/phytec-headless-image/ampliphy-vendor
+  " release_type="nightly-next" bspextension="NXP" build_container="phybuilder/yocto-ubuntu-26.04" />
+
+  <remote name="github.yocto" fetch="https://github.com/yoctoproject" />
+	<remote name="git.yocto" fetch="https://git.yoctoproject.org" />
+	<remote name="github.lmp-mirrors" fetch="https://github.com/lmp-mirrors" />
+	<remote name="github.community" fetch="https://github.com/Freescale" />
+	<remote name="github.oe" fetch="https://github.com/openembedded" />
+	<remote name="github.nxp-imx" fetch="https://github.com/nxp-imx" />
+	<remote name="github.OSSystems" fetch="https://github.com/OSSystems" />
+	<remote name="github.Ezurio" fetch="https://github.com/Ezurio" />
+	<remote name="QT6" fetch="https://code.qt.io/yocto" />
+	<remote name="github.clang" fetch="https://github.com/kraj" />
+	<remote name="github.imx-support" fetch="https://github.com/nxp-imx-support" />
+	<remote name="github.rauc" fetch="https://github.com/rauc" />
+	<remote name="github.phytec" fetch="https://github.com/phytec" />
+
+	<default revision="wrynose" remote="github.phytec" sync-j="2" />
+
+	<project name="bitbake" path="sources/oe-core/bitbake" remote="github.oe" revision="a2dd9be788274d9c7280be5b1be5eb5c3990cf54" upstream="2.18">
+		<ignorebaselayer />
+	</project>
+	<project name="openembedded-core" path="sources/oe-core" remote="github.oe" revision="42fa856a00ac16b2a7a83d7ecfa60a5be192b16c" upstream="wrynose">
+		<ignorebaselayer />
+		<sublayer path="meta" />
+	</project>
+	<project name="meta-yocto" path="sources/meta-yocto" remote="git.yocto" revision="refs/tags/yocto-6.0" upstream="wrynose">
+		<ignorebaselayer />
+		<sublayer path="meta-poky" />
+	</project>
+	<project name="meta-openembedded" path="sources/meta-openembedded" remote="github.oe" revision="420222862f5a6d95023b8f5f3b7e1808b2264ef9" upstream="wrynose">
+		<ignorebaselayer />
+		<sublayer path="meta-oe" />
+		<sublayer path="meta-networking" />
+		<sublayer path="meta-python" />
+		<sublayer path="meta-multimedia" />
+		<sublayer path="meta-filesystems" />
+		<sublayer path="meta-perl" />
+		<sublayer path="meta-gnome" />
+	</project>
+	<project name="meta-browser" path="sources/meta-browser" remote="github.OSSystems" revision="407e3ac990f5ed466cb76e5002f918860503799c" upstream="wrynose">
+		<ignorebaselayer />
+		<sublayer path="meta-chromium" />
+	</project>
+	<project name="meta-clang" path="sources/meta-clang" remote="github.clang" revision="78c5e12f08198f4f257a9348516d2103cd617c1d" upstream="wrynose" />
+	<project name="meta-freescale" path="sources/meta-freescale" remote="github.community" revision="3949624f36cbc5b7fd4033ce5ef001d83fc1a3e9" upstream="wrynose" />
+	<project name="meta-freescale-3rdparty" path="sources/meta-freescale-3rdparty" remote="github.community" revision="3358b11ef81d52b9c9972d454dd43c120cbbdaf5" upstream="wrynose" />
+	<project name="meta-freescale-distro" path="sources/meta-freescale-distro" remote="github.community" revision="70b7591ecaa99cb6366f93ee05df7c38d94d724b" upstream="wrynose" />
+	<project name="meta-freescale-ml" path="sources/meta-freescale-ml" remote="github.community" revision="1330790bc6cdd3808260a16383d928e05a0e0eeb" upstream="master" />
+	<project name="meta-arm" path="sources/meta-arm" remote="github.lmp-mirrors" revision="4112fda50b814ad6e3cfaefe5cad78a83114599a" upstream="master">
+		<ignorebaselayer />
+		<sublayer path="meta-arm" />
+		<sublayer path="meta-arm-toolchain" />
+	</project>
+	<project name="meta-qt6" path="sources/meta-qt6" remote="QT6" revision="3cd8b59a1303b3c079f5345c6b2555d1037925f6" upstream="6.11.0" />
+	<project name="meta-security" path="sources/meta-security" remote="github.lmp-mirrors" revision="9265f142f3890df2d00d71d13b19e95a082707ed" upstream="wrynose">
+		<sublayer path="meta-parsec" />
+		<sublayer path="meta-tpm" />
+	</project>
+	<project name="meta-virtualization" path="sources/meta-virtualization" remote="github.lmp-mirrors" revision="e1bdfe90563487f0a3253cd4b0d5bb7fa5194d83" upstream="wrynose" />
+	<project name="meta-imx" path="sources/meta-imx" remote="github.nxp-imx" revision="refs/tags/rel_imx_6.18.20_2.0.0" upstream="wrynose-6.18.20-2.0.0">
+		<linkfile src="tools/imx-setup-release.sh" dest="imx-setup-release.sh" />
+		<linkfile src="README" dest="README-IMXBSP" />
+		<ignorebaselayer />
+		<sublayer path="meta-imx-bsp" />
+		<sublayer path="meta-imx-sdk" />
+		<sublayer path="meta-imx-ml" />
+	</project>
+	<project name="meta-nxp-demo-experience" path="sources/meta-nxp-demo-experience" remote="github.imx-support" revision="refs/tags/rel_imx_6.18.20_2.0.0" upstream="wrynose-6.18.20-2.0.0" />
+	<project name="meta-rauc" path="sources/meta-rauc" remote="github.rauc" />
+	<project name="meta-summit-radio" path="sources/meta-summit-radio" remote="github.Ezurio" revision="9df4ddd551492c7dd9b69b0d829442bd89f9927c" upstream="lrd-14.56.0.x">
+		<ignorebaselayer />
+		<sublayer path="meta-summit-radio" />
+	</project>
+	<project name="meta-phytec-dev" path="sources/meta-phytec" revision="wrynose-next">
+		<copyfile dest="tools/init" src="scripts/init" />
+	</project>
+	<project name="meta-ampliphy-dev" path="sources/meta-ampliphy" revision="wrynose-next" />
+	<project name="meta-qt6-phytec-dev" path="sources/meta-qt6-phytec" revision="wrynose-next" />
+	<project name="meta-partup" path="sources/meta-partup"/>
+</manifest>
