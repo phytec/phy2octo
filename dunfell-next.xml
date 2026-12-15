@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+	<phytec pdn="dunfell-next" release_uid="BSP-Yocto-OpenSTLinux-STM32MP1-dunfell-next" soc="STM32MP1" supported_builds="
+		phycore-stm32mp1-3/st-image-weston/openstlinux-weston,
+		phycore-stm32mp1-4/st-image-weston/openstlinux-weston,
+		phycore-stm32mp1-6/st-image-core/openstlinux-eglfs"
+		release_type="nightly-next" bspextension="OpenSTLinux" build_container="phybuilder/yocto-ubuntu-20.04"/>
+
+	<remote name="github.qt5" fetch="https://github.com/meta-qt5/"/>
+	<remote name="github.oe" fetch="https://github.com/openembedded" />
+	<remote name="github.phytec" fetch="https://github.com/phytec"/>
+	<remote name="github.OpenSTLinux" fetch="https://github.com/STMicroelectronics"/>
+
+	<default revision="dunfell" remote="github.phytec" sync-j="8"/>
+
+	<project name="bitbake" path="layers/openembedded-core/bitbake" remote="github.oe" revision="c2a3bda3a29e12472ef7862e424ea1552fab2959"/>
+	<project name="meta-openembedded" path="layers/meta-openembedded" remote="github.oe" revision="2e7e98cd0cb82db214b13224c71134b9335a719b"/>
+	<project name="meta-qt5" path="layers/meta-qt5" remote="github.qt5" revision="b4d24d70aca75791902df5cd59a4f4a54aa4a125"/>
+	<project name="meta-st-openstlinux" path="layers/meta-st/meta-st-openstlinux" remote="github.OpenSTLinux" revision="2c1ae43b5d06b14e1506a3d678e4e82ab8dec9e8"/>
+	<project name="meta-st-stm32mp" path="layers/meta-st/meta-st-stm32mp" remote="github.OpenSTLinux" revision="58f52ac42620c3735b30dc777cd115ad466a62bd"/>
+	<project name="meta-st-stm32mp-addons" path="layers/meta-st/meta-st-stm32mp-addons" remote="github.OpenSTLinux" revision="28888523dc5c3087f388d900ed567c799f1aa303"/>
+	<project name="meta-st-scripts" path="layers/meta-st/scripts" remote="github.OpenSTLinux" revision="28f1afd01f865c7fc472ea080f8f1223bb45d416"/>
+	<project name="openembedded-core" path="layers/openembedded-core" remote="github.oe" revision="c7d2281eb6cda9c1637c20b3540b142073bca235"/>
+	<project name="meta-phytec-dev" path="layers/meta-phytec" revision="dunfell-next"/>
+	<project name="meta-st-openstlinux-phytec-dev" path="layers/meta-st-openstlinux-phytec" revision="dunfell-next">
+		<!-- init script used by phyLinux needs to be in tools directory -->
+		<copyfile dest="tools/init" src="scripts/init"/>
+		<!-- we duplicate the openstlinux phytec init script so user does not need to search for it in the tree -->
+		<copyfile dest="openstlinux-init-phytec.sh" src="scripts/openstlinux-init-phytec.sh"/>
+	</project>
+</manifest>
