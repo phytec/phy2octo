@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<manifest>
+	<phytec pdn="PD26.1-rc1" release_uid="BSP-Yocto-Ampliphy-AM62Lx-PD26.1-rc1" soc="AM62Lx" supported_builds="
+    am62lxx-phyflex-libra-rdk-2/phytec-qt6demo-image/ampliphy-vendor,
+    am62lxx-phyflex-libra-rdk-3/-c populate_sdk phytec-qt6demo-image/ampliphy-vendor,
+    am62lxx-phyflex-libra-rdk-3/phytec-headless-image/ampliphy-rt,
+    am62lxx-phyflex-libra-rdk-3/phytec-headless-image/ampliphy-vendor,
+    am62lxx-phyflex-libra-rdk-3/phytec-headless-image phytec-headless-bundle/ampliphy-rauc,
+    am62lxx-phyflex-libra-rdk-3/phytec-qt6demo-image/ampliphy-vendor
+  " bspextension="Ampliphy" build_container="phybuilder/yocto-ubuntu-26.04:phy1" />
+
+  <remote name="yocto" fetch="https://git.yoctoproject.org" />
+	<remote name="git.phytec" fetch="git://git.phytec.de" />
+	<remote name="ssh.phytec" fetch="ssh://git@git.phytec.de" />
+	<remote name="github.oe" fetch="https://github.com/openembedded" />
+	<remote name="github.rauc" fetch="https://github.com/rauc" />
+	<remote name="github.yocto" fetch="https://github.com/yoctoproject" />
+	<remote name="github.phytec" fetch="https://github.com/phytec" />
+	<remote name="QT6" fetch="https://code.qt.io/yocto" />
+
+	<default revision="wrynose" remote="git.phytec" sync-j="8" />
+
+	<project name="meta-phytec" path="sources/meta-phytec" revision="e5f8dc04f85fc0c951203bec74a8aab622c02cf7">
+		<copyfile dest="tools/init" src="scripts/init" />
+	</project>
+	<project name="meta-ampliphy" path="sources/meta-ampliphy" revision="be7f5172ca44655a2963c1f4504c7cbb52a406ef" />
+	<project name="meta-qt6-phytec" path="sources/meta-qt6-phytec" revision="9b33d05ddd017cd111d22d4291b8f451a061c8ca" />
+	<project name="meta-partup" path="sources/meta-partup" remote="github.phytec" revision="aa98cd6b2c8216276df838c75b9e6ed36bef9783" />
+
+	<project name="openembedded-core" path="sources/oe-core" remote="github.oe" revision="1dc4b90903b014a610c753ce0cc65b343a17796b">
+		<ignorebaselayer />
+		<sublayer path="meta" />
+	</project>
+
+	<project name="bitbake" path="sources/oe-core/bitbake" remote="github.oe" revision="6e260eb6ab1631607ea414d9ff8ede1155faa5d9">
+		<ignorebaselayer />
+	</project>
+
+	<project name="meta-yocto" path="sources/meta-yocto" remote="yocto" revision="refs/tags/yocto-6.0.5">
+		<ignorebaselayer />
+		<sublayer path="meta-poky" />
+	</project>
+
+	<project name="meta-openembedded" path="sources/meta-openembedded" remote="github.oe" revision="e720cf76b3437f106682805e21e9dfcd0558d6ea">
+		<ignorebaselayer />
+		<sublayer path="meta-oe" />
+		<sublayer path="meta-networking" />
+		<sublayer path="meta-python" />
+		<sublayer path="meta-gnome" />
+		<sublayer path="meta-multimedia" />
+		<sublayer path="meta-filesystems" />
+		<sublayer path="meta-perl" />
+	</project>
+	<project name="meta-rauc" path="sources/meta-rauc" remote="github.rauc" revision="38da0e5866a953e664001ba90b5edad68d68cd5d" />
+	<project name="meta-arm" path="sources/meta-arm" remote="yocto" revision="refs/tags/yocto-6.0">
+		<ignorebaselayer />
+		<sublayer path="meta-arm" />
+		<sublayer path="meta-arm-toolchain" />
+	</project>
+	<project name="meta-qt6" path="sources/meta-qt6" remote="QT6" revision="ec98b3ab1c8deeab9412ef6cbfd55729dc567b01" />
+	<project name="meta-ti" path="sources/meta-ti" remote="yocto" revision="refs/tags/12.02.00.04">
+		<ignorebaselayer />
+		<sublayer path="meta-ti-bsp" />
+		<sublayer path="meta-ti-extras" />
+	</project>
+	<project name="meta-virtualization" path="sources/meta-virtualization" remote="yocto" revision="91def3830c2d9111acb5d1bc12a018f59b1b11b8" />
+	<project name="meta-security" path="sources/meta-security" remote="yocto" revision="3b3a25cf5d2dc252815b182daa0dbd6c9fb65d91">
+		<ignorebaselayer />
+		<sublayer path="meta-tpm" />
+	</project>
+</manifest>
