@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<manifest>
+	<phytec pdn="PD24.2.3" release_uid="BSP-Yocto-NXP-i.MX93-PD24.2.3" soc="iMX93" supported_builds="
+    phyboard-nash-imx93-1/-c populate_sdk phytec-qt6demo-image/ampliphy-vendor,
+    phyboard-nash-imx93-1/phytec-headless-image/ampliphy-vendor,
+    phyboard-nash-imx93-1/phytec-headless-image phytec-headless-bundle/ampliphy-vendor-rauc,
+    phyboard-nash-imx93-1/phytec-provisioning-image/securiphy-vendor-provisioning,
+    phyboard-nash-imx93-1/phytec-qt6demo-image/ampliphy-linux-mainline,
+    phyboard-nash-imx93-1/phytec-qt6demo-image/ampliphy-vendor,
+    phyboard-nash-imx93-1/phytec-securiphy-image phytec-securiphy-bundle/securiphy-vendor,
+    phyboard-segin-imx93-2/phytec-headless-image phytec-headless-bundle/ampliphy-vendor-rauc,
+    phyboard-segin-imx93-2/phytec-headless-image phytec-mfg-image/ampliphy-vendor,
+    phyboard-segin-imx93-2/phytec-provisioning-image/securiphy-vendor-provisioning,
+    phyboard-segin-imx93-2/phytec-qt6demo-image/ampliphy-vendor,
+    phyboard-segin-imx93-2/phytec-securiphy-image phytec-securiphy-bundle/securiphy-vendor
+  " bspextension="NXP" build_container="phybuilder/yocto-ubuntu-22.04:phy5" />
+
+  <remote name="github.yocto" fetch="https://github.com/yoctoproject" />
+	<remote name="git.yocto" fetch="https://git.yoctoproject.org" />
+	<remote name="github.lmp-mirrors" fetch="https://github.com/lmp-mirrors" />
+	<remote name="github.community" fetch="https://github.com/Freescale" />
+	<remote name="github.betafive" fetch="https://github.com/betafive" />
+	<remote name="github.oe" fetch="https://github.com/openembedded" />
+	<remote name="github.nxp-imx" fetch="https://github.com/nxp-imx" />
+	<remote name="github.OSSystems" fetch="https://github.com/OSSystems" />
+	<remote name="QT6" fetch="https://code.qt.io/yocto" />
+	<remote name="github.clang" fetch="https://github.com/kraj" />
+	<remote name="github.imx-support" fetch="https://github.com/nxp-imx-support" />
+	<remote name="github.rauc" fetch="https://github.com/rauc" />
+	<remote name="github.phytec" fetch="https://github.com/phytec" />
+	<remote name="git.phytec" fetch="git://git.phytec.de" />
+	<remote name="ssh.phytec" fetch="ssh://git@git.phytec.de" />
+
+	<default revision="scarthgap" remote="git.phytec" sync-j="2" />
+
+	<project name="poky" path="sources/poky" remote="github.yocto" revision="682da15addebe9292c26e9d0f3877fd2712fa7b5" upstream="scarthgap">
+		<ignorebaselayer />
+		<sublayer path="meta" />
+		<sublayer path="meta-poky" />
+	</project>
+	<project name="meta-openembedded" path="sources/meta-openembedded" remote="github.oe" revision="4cfdccb464215941c86909ed2539908d6e264adb" upstream="scarthgap">
+		<ignorebaselayer />
+		<sublayer path="meta-oe" />
+		<sublayer path="meta-networking" />
+		<sublayer path="meta-python" />
+		<sublayer path="meta-multimedia" />
+		<sublayer path="meta-filesystems" />
+		<sublayer path="meta-perl" />
+		<sublayer path="meta-gnome" />
+	</project>
+	<project name="meta-lts-mixins" path="sources/rust-mixin" remote="git.yocto" revision="aab2170013dc2e82444cc3acccba73574885b86c" upstream="scarthgap/rust" />
+	<project name="meta-browser" path="sources/meta-browser" remote="github.OSSystems" revision="85eeb6b50883d22c977396f5e8fe211a7961cf2e">
+		<ignorebaselayer />
+		<sublayer path="meta-chromium" />
+	</project>
+	<project name="meta-clang" path="sources/meta-clang" remote="github.clang" revision="cc29beb210ab94eacc53bbd67e287e4e33ede342" upstream="scarthgap" />
+	<project name="meta-freescale" path="sources/meta-freescale" remote="github.community" revision="945dcd1c0c8684e6482cbf44c6b52be3c1c9ef87" upstream="scarthgap" />
+	<project name="meta-freescale-3rdparty" path="sources/meta-freescale-3rdparty" remote="github.community" revision="ce10c065119c2d4e359235c77aae7e0d843533ef" upstream="scarthgap" />
+	<project name="meta-freescale-distro" path="sources/meta-freescale-distro" remote="github.community" revision="2642b34e4c66ec1419e7f3a7a77a20b09e49e26b" upstream="scarthgap" />
+	<project name="meta-arm" path="sources/meta-arm" remote="github.lmp-mirrors" revision="refs/tags/5.0.4" upstream="scarthgap">
+		<ignorebaselayer />
+		<sublayer path="meta-arm" />
+		<sublayer path="meta-arm-toolchain" />
+	</project>
+	<project name="meta-qt6" path="sources/meta-qt6" remote="QT6" revision="refs/tags/v6.8.3" upstream="6.8.3" />
+	<project name="meta-security" path="sources/meta-security" remote="github.lmp-mirrors" revision="12c1ddce4f839e37fd0de32f51edaf932c039286" upstream="scarthgap">
+		<sublayer path="meta-tpm" />
+	</project>
+	<project name="meta-virtualization" path="sources/meta-virtualization" remote="github.lmp-mirrors" revision="d14f92df630ea4d7e77b1fc0504c837db9c72611" upstream="scarthgap" />
+	<project name="meta-imx" path="sources/meta-imx" remote="github.nxp-imx" revision="e1ec1a20d573e3913f4ad90fa36546ed2bc87715" upstream="scarthgap-6.6.52-2.2.2">
+		<linkfile src="tools/imx-setup-release.sh" dest="imx-setup-release.sh" />
+		<linkfile src="README" dest="README-IMXBSP" />
+		<ignorebaselayer />
+		<sublayer path="meta-imx-bsp" />
+		<sublayer path="meta-imx-sdk" />
+		<sublayer path="meta-imx-ml" />
+	</project>
+	<project name="meta-nxp-demo-experience" path="sources/meta-nxp-demo-experience" remote="github.imx-support" revision="e8e646e22b1f926aac83bb7ad522efa9cd8ccc45" upstream="scarthgap-6.6.52-2.2.0" />
+	<project name="meta-rauc" path="sources/meta-rauc" remote="github.rauc" revision="d63878f20eba7a85ecf53566e7a3377e78bb46ac" />
+	<project name="meta-phytec" path="sources/meta-phytec" revision="refs/tags/BSP-Yocto-NXP-i.MX93-PD24.2.3">
+		<copyfile dest="tools/init" src="scripts/init" />
+	</project>
+	<project name="meta-ampliphy" path="sources/meta-ampliphy" revision="refs/tags/BSP-Yocto-NXP-i.MX93-PD24.2.3" />
+	<project name="meta-qt6-phytec" path="sources/meta-qt6-phytec" revision="999fa51a3aedaa85cf018477e2ddca2a912baec8" />
+	<project name="meta-linux-mainline" path="sources/meta-linux-mainline" remote="github.betafive" revision="2e658b9e8b93dc5a8cd2ec16bf3517c8d1c4c9a8" />
+	<project name="meta-partup" path="sources/meta-partup" remote="github.phytec" revision="3e4f462e27c060f6d2156fadb67d079e9692d1c4" />
+</manifest>
